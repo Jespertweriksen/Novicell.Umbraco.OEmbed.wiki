@@ -21,3 +21,14 @@ The following example illustrates embedding a video
     </div>
 }
 ```
+The following example illustrates embedding 'Any' type
+```ruby
+@if (Model.PageAny?.OEmbed is OEmbedResponse any)
+    {
+        <div class="embed">
+            <div class="embed__item embed__item--@(any.Type?.ToLower())">
+                @Html.Raw(any.Html)
+            </div>
+        </div>
+    }
+```
